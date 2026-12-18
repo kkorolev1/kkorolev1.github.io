@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Personal website of Kirill Korolev."
+      content="Personal website of Kirill Korolev"
     >
     <meta name="google-site-verification" content="NBXI4HYTqgPtcaSsDmMrQNuc7NMK7PXPJ6CvXGRIiEw" />
     <title>Kirill Korolev</title>
@@ -13,6 +13,16 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+    <div class="site-nav">
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="#teaching">Teaching</a>
+      </nav>
+      <a class="nav-contact" href="mailto:kkorolev@hse.ru">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
     <main class="page" id="top">
       <header class="profile">
         <img
@@ -20,95 +30,106 @@
           src="assets/me.png"
           width="144"
           height="144"
+          alt="Kirill Korolev"
         >
 
         <div class="profile-main">
           <h1>Kirill Korolev</h1>
           <p class="lead">
-            Research scientist in <a href="https://cs.hse.ru/en/iai/hdilab/">HDI Lab</a> at HSE University, Moscow.
+            Research scientist in <a href="https://cs.hse.ru/en/iai/hdilab/">HDI Lab</a> at <span class="affiliation">HSE University, Moscow.</span>
           </p>
 
           <nav class="links" aria-label="Primary links">
-            <a href="assets/cv.pdf">CV</a>
-            <a href="mailto:kkorolev@hse.ru">Mail</a>
+            <a href="assets/cv.pdf">View CV <span aria-hidden="true">↗</span></a>
+            <a href="mailto:kkorolev@hse.ru">Email</a>
             <a href="https://github.com/kkorolev1" rel="me">GitHub</a>
             <a href="https://scholar.google.com/citations?user=1c7fxGIAAAAJ" rel="me">Scholar</a>
+            <a href="https://x.com/kakorolev1" rel="me">Twitter</a>
             <a href="https://www.linkedin.com/in/kirill-korolev-5b4349169/" rel="me">LinkedIn</a>
           </nav>
         </div>
       </header>
 
-      <section class="section" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <h2 id="about-title"><span class="section-number">01 /</span>About</h2>
         <div class="content">
           <p>
             M.Sc. in Mathematics of Machine Learning and B.Sc. in Applied Mathematics and Computer Science from HSE University, Moscow. Machine learning researcher working at the intersection of generative modeling, reinforcement learning, and probabilistic inference. My research focuses on developing scalable algorithms for sampling, generative modeling, with recent work on entropy-regularized reinforcement learning and diffusion-based samplers.
           </p>
           <p>
-            I am broadly interested in generative models, reinforcement learning, diffusion models, Monte Carlo methods.
+            <span class="topic">Generative models</span><span class="topic">Reinforcement learning</span><span class="topic">Diffusion models</span><span class="topic">Monte Carlo methods</span>
           </p>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="research-title">
-        <h2 id="research-title">Education</h2>
-        <ul class="compact-list">
-        <li>
-          <strong>HSE University, Moscow</strong>,
-          M.Sc. in <a href="https://www.hse.ru/en/ma/sltheory/">Mathematics of Machine Learning</a>,
-          2024–2026 (GPA: 9.5/10)
-        </li>
-    
-        <li>
-          <strong>HSE University, Moscow</strong>,
-          B.Sc. in <a href="https://www.hse.ru/en/ba/ami/">Applied Mathematics and Computer Science</a>,
-          2020–2024 (GPA: 8.23/10)
-        </li>
-  
-        </ul>
-      </section>
-
-      <section class="section" aria-labelledby="publications-title">
-        <h2 id="publications-title">Publications</h2>
+      <section class="section publications-section" id="publications" aria-labelledby="publications-title">
+        <h2 id="publications-title"><span class="section-number">02 /</span> Publications and Preprints</h2>
         <ol class="publication-list">
           <li>
-            Submissions at ICLR 2027 and AISTATS 2027 under review
-          </li>
-          <li>
-            <span class="publication-title"><a href="https://arxiv.org/abs/2610.40499">Numerical Integration on Bounded Domains via Learned Reflected Diffusions</a></span>
+            <h3 class="publication-title"><button type="button" class="paper-title-button" aria-haspopup="dialog">Numerical Integration on Bounded Domains via Learned Reflected Diffusions</button></h3>
             <span class="publication-meta">
               Kirill Korolev*, Artur Goldman, Timofei Gritsaev, Tigran Ramazyan, Nikita Morozov
             </span>
             <span class="publication-meta">
               Oral at NeurIPS 2026 STODY workshop
             </span>
-            <span class="publication-meta">
-              <a href="https://github.com/kkorolev1/reflected-diffusion-samplers">Source code</a>
+            <span class="paper-actions">
+              <a href="https://arxiv.org/abs/2610.40499">arXiv <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/kkorolev1/reflected-diffusion-samplers">Source code <span aria-hidden="true">↗</span></a>
             </span>
-            <div style="margin-top: 0.5em; margin-bottom: 0.5em;">
-              <img src="assets/reflected-diffusion-samplers.gif" alt="Visualization of reflected diffusion" style="max-width: 100%; border-radius: 6px; box-shadow: 0 1px 8px rgba(0,0,0,0.12);">
+
+
+            <template class="paper-content">
+              <section class="paper-abstract"><h3>Abstract</h3><p>We study high-dimensional integration on bounded convex domains. Given a non-negative integrand r, the goal is to estimate Z = ∫ᴅ r(x) dx on D ⊂ ℝᵈ. Standard Quasi-Monte Carlo does not adapt its evaluation points to the integrand, while effective importance sampling requires a proposal that captures its concentration. Learned diffusion samplers can supply such a proposal, but existing methods are formulated on ℝᵈ and do not respect the domain constraint x ∈ D. We instead build the proposal from reflected dynamics that stay in D by construction. A reflected diffusion progressively transforms the target distribution toward the uniform distribution on D, and a neural score model is trained to reverse this process. A change-of-measure formula for reflected diffusions yields a training objective without additional boundary terms and an unbiased importance-sampling estimator of Z. For non-smooth integrands, where reparameterization gradients may be undefined or uninformative, we derive a REINFORCE estimator of the training gradient using Gaussian proposal densities before reflection, without evaluating reflected transition densities or differentiating r. We evaluate on numerous synthetic targets and real-world problems, demonstrating strong performance of the proposed method, as well as favorable scaling with the dimension of the problem and the number of points used for the Monte Carlo estimate.</p></section>
+<div class="research-visual">
+              <img src="assets/reflected-diffusion-samplers.gif" alt="Visualization of reflected diffusion" loading="lazy">
             </div>
+            </template>
           </li>
           <li>
-            <span class="publication-title"><a href="https://arxiv.org/abs/2606.16073">Stop the Sampler! Classifier-Based Adaptive Stopping for Sampling Kernels</a></span>
+            <h3 class="publication-title"><button type="button" class="paper-title-button" aria-haspopup="dialog">Stop the Sampler! Classifier-Based Adaptive Stopping for Sampling Kernels</button></h3>
             <span class="publication-meta">
               Kirill Korolev*, Nikita Morozov, Stepan Pavlenko, Esmeralda S. Whitammer, Sergey Samsonov
             </span>
             <span class="publication-meta">
               Accepted at NeurIPS 2026 main conference and at ICML 2026 SPIGM workshop
             </span>
-            <span class="publication-meta">
-              <a href="https://github.com/kkorolev1/stop-the-sampler">Source code</a>
+            <span class="paper-actions">
+              <a href="https://arxiv.org/abs/2606.16073">arXiv <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/kkorolev1/stop-the-sampler">Source code <span aria-hidden="true">↗</span></a>
             </span>
-          <div style="margin-top: 0.5em; margin-bottom: 0.5em;">
-            <img src="assets/stop-the-sampler.gif" alt="Visualization of the state space" style="max-width: 100%; border-radius: 6px; box-shadow: 0 1px 8px rgba(0,0,0,0.12);">
+
+
+            <template class="paper-content">
+              <section class="paper-abstract"><h3>Abstract</h3><p>Sampling from complex, unnormalized probability densities is a fundamental challenge in Bayesian inference and probabilistic modeling. While Markov chain Monte Carlo (MCMC) methods provide asymptotic guarantees, they often suffer from slow mixing and high computational costs due to fixed or manually tuned trajectory lengths. In this work, we propose a novel framework that treats trajectory termination as a learnable component of the sampling dynamics. By framing MCMC within the theory of non-acyclic generative flow networks (GFlowNets), we train state-dependent neural classifiers to decide when a trajectory has reached a high-density region and should terminate. We theoretically establish the connection between optimal classifiers and the target density via detailed balance conditions and introduce a multilevel training scheme to facilitate exploration in complex geometries. Experimental results across various benchmark densities demonstrate that our approach significantly reduces average trajectory lengths while improving mode coverage and mixing compared to standard MCMC baselines.</p></section>
+<div class="research-visual">
+            <img src="assets/stop-the-sampler.gif" alt="Visualization of the state space" loading="lazy">
           </div>
+            </template>
           </li>
         </ol>
       </section>
 
-      <section class="section" aria-labelledby="teaching-title">
-        <h2 id="teaching-title">Teaching</h2>
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title"><span class="section-number">03 /</span> Education</h2>
+        <ul class="compact-list">
+        <li>
+          <strong>HSE University, Moscow</strong>,
+          M.Sc. in <a href="https://www.hse.ru/en/ma/sltheory/">Mathematics of Machine Learning</a>,
+          2024–2026 (GPA: 9.5/10)
+        </li>
+
+        <li>
+          <strong>HSE University, Moscow</strong>,
+          B.Sc. in <a href="https://www.hse.ru/en/ba/ami/">Applied Mathematics and Computer Science</a>,
+          2020–2024 (GPA: 8.23/10)
+        </li>
+
+        </ul>
+      </section>
+
+      <section class="section" id="teaching" aria-labelledby="teaching-title">
+        <h2 id="teaching-title"><span class="section-number">04 /</span> Teaching</h2>
         <ul class="compact-list">
           <li><strong><a href="https://www.hse.ru/en/edu/courses/1048896143">Mathematical Statistics 1</a> at HSE University, Moscow:</strong> seminar tutor, 2026 – present.</li>
           <li><strong><a href="https://www.hse.ru/en/edu/courses/1048855444">Deep Learning 1</a> at HSE University, Moscow:</strong> seminar tutor, 2025 – present.</li>
@@ -117,22 +138,13 @@
       </section>
 
       <footer class="footer">
-        <p>&copy; 2026 Kirill Korolev.</p>
+        <p>&copy; 2026 Kirill Korolev</p><a href="#top">Back to top ↑</a>
       </footer>
     </main>
-  <script>
-      const root = document.documentElement;
-    
-      function updateParallax() {
-        const y = window.scrollY * -0.3;
-        root.style.setProperty("--parallax-y", `${y}px`);
-      }
-    
-      updateParallax();
-    
-      window.addEventListener("scroll", () => {
-        requestAnimationFrame(updateParallax);
-      });
-    </script>
+    <dialog class="paper-dialog" aria-labelledby="paper-dialog-title">
+      <button class="dialog-close" type="button" autofocus><span aria-hidden="true">←</span> Back</button>
+      <div class="dialog-content"></div>
+    </dialog>
+    <script src="papers.js" defer></script>
   </body>
 </html>
